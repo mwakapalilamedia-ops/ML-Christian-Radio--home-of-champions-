@@ -152,13 +152,6 @@
     </div>
     <div class="facebookFeed card">
       <div id="fb-root"></div>
-      <div class="facebookPostEmbed">
-        <h3>Chapisho la hivi karibuni</h3>
-        <div class="fb-post"
-          data-href="https://www.facebook.com/share/p/1KEsAukUq4/"
-          data-width="500"
-          data-show-text="true"></div>
-      </div>
       <div class="facebookPageTimeline">
         <h3>Machapisho mengine ya ML Christian Radio</h3>
       <div class="fb-page"
@@ -277,28 +270,28 @@
       <p>Jaza fomu hii kuomba kutangaza biashara, huduma, kanisa au tukio lako kupitia ML Christian Radio. Timu yetu itawasiliana nawe kuthibitisha nafasi, gharama na masharti kabla ya tangazo kuanza.</p>
     </div>
     <div class="adRequestLayout">
-      <div class="adRatePanel">
-        <h3>Bei za matangazo ya sauti</h3>
-        <p class="adRateNote">Bei kwa kila spot ya tangazo.</p>
-        <div class="adRateRow"><span>Sekunde 30</span><b>TZS 5,000</b></div>
-        <div class="adRateRow"><span>Sekunde 45</span><b>TZS 7,000</b></div>
-        <div class="adRateRow"><span>Sekunde 60</span><b>TZS 10,000</b></div>
-        <h3 class="adPackageTitle">Vifurushi vya mwezi</h3>
-        <div class="adRateRow"><span>BASIC · 30s, hadi mara 3 kwa siku</span><b>TZS 250,000</b></div>
-        <div class="adRateRow"><span>STANDARD · 30s, hadi mara 5 kwa siku</span><b>TZS 450,000</b></div>
-        <div class="adRateRow"><span>PREMIUM · 60s, hadi mara 5 kwa siku</span><b>TZS 750,000</b></div>
-        <p class="adRateNote">Gharama ya kutengeneza/kuandaa tangazo (production) itajadiliwa tofauti kulingana na mahitaji. Bei na ratiba zitathibitishwa na ofisi kabla ya huduma kuanza.</p>
-      </div>
       <form id="advertRequestForm" class="adRequestForm">
         <h3>Fomu ya maombi ya matangazo</h3>
+        <details class="adPrivateRates">
+          <summary>Angalia viwango vya matangazo (ndani ya fomu)</summary>
+          <p class="adRateNote">Viwango hivi ni vya mwongozo; bei na masharti ya mwisho yatathibitishwa na ofisi.</p>
+          <div class="adRateRow"><span>Tangazo la sauti · Sekunde 30</span><b>TZS 5,000</b></div>
+          <div class="adRateRow"><span>Tangazo la sauti · Sekunde 45</span><b>TZS 7,000</b></div>
+          <div class="adRateRow"><span>Tangazo la sauti · Sekunde 60</span><b>TZS 10,000</b></div>
+          <h4>Vifurushi vya mwezi</h4>
+          <div class="adRateRow"><span>BASIC · 30s, hadi mara 3 kwa siku</span><b>TZS 250,000</b></div>
+          <div class="adRateRow"><span>STANDARD · 30s, hadi mara 5 kwa siku</span><b>TZS 450,000</b></div>
+          <div class="adRateRow"><span>PREMIUM · 60s, hadi mara 5 kwa siku</span><b>TZS 750,000</b></div>
+          <p class="adRateNote">Gharama ya kutengeneza/kuandaa tangazo (production) itajadiliwa tofauti kulingana na mahitaji.</p>
+        </details>
         <div class="formGrid">
           <div class="field"><label for="adOrg">Jina la kampuni / biashara / kanisa *</label><input id="adOrg" name="organization" required placeholder="Andika jina hapa"></div>
           <div class="field"><label for="adContact">Jina la mwombaji / mtu wa mawasiliano *</label><input id="adContact" name="contact" required placeholder="Jina lako kamili"></div>
           <div class="field"><label for="adPhone">Namba ya simu / WhatsApp *</label><input id="adPhone" name="phone" type="tel" required placeholder="07xx xxx xxx"></div>
           <div class="field"><label for="adEmail">Barua pepe</label><input id="adEmail" name="email" type="email" placeholder="jina@example.com"></div>
           <div class="field"><label for="adType">Aina ya tangazo *</label><select id="adType" name="type" required><option value="">Chagua aina ya tangazo</option><option>Tangazo la sauti (Radio spot)</option><option>Matangazo ya picha / banner kwenye website</option><option>Graphic / poster ya matangazo</option><option>Tangazo la tukio / tamasha</option><option>Sponsored post / chapisho maalum</option><option>Nyingine</option></select></div>
-          <div class="field"><label for="adDuration">Muda wa spot ya sauti</label><select id="adDuration" name="duration"><option value="Haijatumika">Haijatumika / si tangazo la sauti</option><option>Sekunde 30 – TZS 5,000 kwa spot</option><option>Sekunde 45 – TZS 7,000 kwa spot</option><option>Sekunde 60 – TZS 10,000 kwa spot</option></select></div>
-          <div class="field"><label for="adPackage">Kifurushi (hiari)</label><select id="adPackage" name="package"><option value="Hakuna / bado sijachagua">Hakuna / bado sijachagua</option><option>BASIC – TZS 250,000 kwa mwezi</option><option>STANDARD – TZS 450,000 kwa mwezi</option><option>PREMIUM – TZS 750,000 kwa mwezi</option><option>Nahitaji ushauri wa timu</option></select></div>
+          <div class="field"><label for="adDuration">Muda wa spot ya sauti</label><select id="adDuration" name="duration"><option value="Haijatumika">Haijatumika / si tangazo la sauti</option><option>Sekunde 30</option><option>Sekunde 45</option><option>Sekunde 60</option></select></div>
+          <div class="field"><label for="adPackage">Kifurushi (hiari)</label><select id="adPackage" name="package"><option value="Hakuna / bado sijachagua">Hakuna / bado sijachagua</option><option>BASIC – hadi mara 3 kwa siku</option><option>STANDARD – hadi mara 5 kwa siku</option><option>PREMIUM – hadi mara 5 kwa siku</option><option>Nahitaji ushauri wa timu</option></select></div>
           <div class="field"><label for="adPeriod">Muda wa kampeni *</label><input id="adPeriod" name="period" required placeholder="Mfano: wiki 2 au mwezi 1"></div>
           <div class="field"><label for="adStart">Tarehe unayotaka kuanza</label><input id="adStart" name="start" type="date"></div>
           <div class="field"><label for="adMaterial">Hali ya audio / picha ya tangazo</label><select id="adMaterial" name="material"><option>Nina audio/picha tayari</option><option>Nahitaji ML Christian Radio initengenezee</option><option>Nahitaji ushauri kwanza</option></select></div>
@@ -315,9 +308,9 @@
 .adRequestSection{background:#f6f2e9}
 .adRequestIntro{max-width:780px;margin:0 auto 28px;text-align:center}
 .adRequestIntro h2{margin:8px 0 12px}
-.adRequestLayout{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.4fr);gap:24px;align-items:start}
-.adRatePanel,.adRequestForm{background:#fff;border:1px solid rgba(8,21,37,.12);border-radius:18px;padding:24px;box-shadow:0 12px 32px rgba(8,21,37,.06)}
-.adRatePanel h3,.adRequestForm h3{margin:0 0 12px;color:#081525}
+.adRequestLayout{display:block;max-width:900px;margin:0 auto}
+.adRequestForm{background:#fff;border:1px solid rgba(8,21,37,.12);border-radius:18px;padding:24px;box-shadow:0 12px 32px rgba(8,21,37,.06)}
+.adRequestForm h3{margin:0 0 12px;color:#081525}
 .adRateNote,.adFormFoot{font-size:.9rem;line-height:1.6;color:#657080}
 .adRateRow{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #e8e8e8;font-size:.94rem}
 .adRateRow b{color:#9a711e;white-space:nowrap}
@@ -331,7 +324,7 @@
 .adTerms input{width:auto;margin-top:4px}
 .submitAdRequest{width:100%;justify-content:center}
 .adFormFoot{margin:12px 0 0}
-@media(max-width:760px){.adRequestLayout{grid-template-columns:1fr}.adRatePanel,.adRequestForm{padding:18px}.adRateRow{font-size:.88rem}}
+.adPrivateRates{margin:14px 0 18px;padding:14px 16px;border:1px solid #e8dfcc;border-radius:12px;background:#fbf8f1}.adPrivateRates summary{cursor:pointer;font-weight:700;color:#8a641b}.adPrivateRates h4{margin:18px 0 4px;color:#081525}.adPrivateRates .adRateRow{font-size:.9rem}.adPrivateRates .adRateNote{margin:10px 0}@media(max-width:760px){.adRequestForm{padding:18px}.adRateRow{font-size:.88rem}}
 </style>
 <script>
 (function(){
