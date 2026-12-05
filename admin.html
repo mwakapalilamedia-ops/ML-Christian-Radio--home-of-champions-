@@ -174,7 +174,7 @@ async function loadAds(){
     });
   }catch(e){$("adList").textContent=e.message;}
 }
-async function deleteAd(ad){
+async async function deleteAd(ad){
   if(!confirm("Una uhakika unataka kufuta picha hii kwenye website?\\n\\n"+(ad.title||"Tangazo")+"\\n\\nPicha itaondolewa pia kwenye repository."))return;
   const token=$("token").value.trim();
   if(!token){showAdStatus("Weka GitHub Token kwanza.",false);return;}
