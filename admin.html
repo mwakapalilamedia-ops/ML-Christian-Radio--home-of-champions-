@@ -162,9 +162,40 @@ async function loadAds(){
       const info=document.createElement("div");info.style.cssText="min-width:0;overflow-wrap:anywhere";
       const title=document.createElement("b");title.textContent=ad.title||"Tangazo";
       const path=document.createElement("small");path.style.cssText="display:block;color:#718096";path.textContent=ad.image;
-      info.append(title,path);row.append(img,info);list.append(row);
+      info.append(title,path);
+      const del=document.createElement("button");
+      del.type="button";del.textContent="🗑️ Futa";
+      del.style.cssText="background:#ffe9e9;color:#8a2222;border:0;border-radius:9px;padding:9px 12px;font-weight:800;cursor:pointer;flex-shrink:0";
+      del.addEventListener("click",()=>deleteAd(ad));
+      row.append(img,info,del);list.append(row);
     });
   }catch(e){$("adList").textContent=e.message;}
+}
+async function deleteAd(ad){
+  if(!confirm("Una uhakika unataka kufuta picha hii kwenye website?\\n\\n"+(ad.title||"Tangazo")+"\\n\\nPicha itaondolewa pia kwenye repository."))return;
+  const token=$("token").value.trim();
+  if(!token){showAdStatus("Weka GitHub Token kwanza.",false);return;}
+  try{
+    showAdStatus("Inafuta picha...",true);
+    const current=await readAds(token);
+    const remaining=current.ads.filter(item=>String(item.id)!==String(ad.id));
+    if(remaining.length===current.ads.length)throw new Error("Picha hii haipo tena kwenye orodha. Pakia upya.");
+    await saveAds(token,remaining,current.sha);
+    if(ad.image && !/^https?:\\/\\//i.test(ad.image)){
+      const encodedPath=ad.image.split("/").map(encodeURIComponent).join("/");
+      const fileRes=await fetch("https://api.github.com/repos/"+owner+"/"+repo+"/contents/"+encodedPath+"?ref="+branch,{headers:apiHeaders(token)});
+      if(fileRes.ok){
+        const file=await fileRes.json();
+        const delRes=await fetch("https://api.github.com/repos/"+owner+"/"+repo+"/contents/"+encodedPath,{
+          method:"DELETE",headers:apiHeaders(token),
+          body:JSON.stringify({message:"Delete advertisement image: "+(ad.title||ad.id),sha:file.sha,branch})
+        });
+        if(!delRes.ok){const e=await delRes.json().catch(()=>({}));throw new Error(e.message||"Picha imeondolewa kwenye matangazo lakini faili halikufutika kwenye repository.");}
+      }else if(fileRes.status!==404){throw new Error("Imeshindwa kuthibitisha faili la picha kwenye repository.");}
+    }
+    showAdStatus("✓ Picha imefutwa kwenye website.",true);
+    await loadAds();
+  }catch(e){showAdStatus(e.message,false);await loadAds();}
 }
 function fileAsBase64(file){
   return new Promise((resolve,reject)=>{
