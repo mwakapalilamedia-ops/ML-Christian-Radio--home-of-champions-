@@ -157,17 +157,20 @@ async function loadAds(){
     const {ads}=await readAds(token),list=$("adList");list.innerHTML="";
     if(!ads.length){list.textContent="Bado hakuna picha za matangazo.";return;}
     ads.forEach(ad=>{
-      const row=document.createElement("div");row.style.cssText="display:flex;align-items:center;gap:12px;border:1px solid #e6e0d4;border-radius:12px;padding:10px;background:#fff";
-      const img=document.createElement("img");img.src=ad.image;img.alt=ad.title||"Tangazo";img.style.cssText="width:82px;height:65px;object-fit:cover;border-radius:8px";
-      const info=document.createElement("div");info.style.cssText="min-width:0;overflow-wrap:anywhere";
+      const card=document.createElement("div");
+      card.style.cssText="display:block;width:100%;box-sizing:border-box;border:1px solid #e6e0d4;border-radius:12px;padding:12px;background:#fff;overflow:hidden";
+      const top=document.createElement("div");
+      top.style.cssText="display:flex;align-items:center;gap:12px;width:100%;min-width:0";
+      const img=document.createElement("img");img.src=ad.image;img.alt=ad.title||"Tangazo";img.style.cssText="display:block;width:82px;height:65px;object-fit:cover;border-radius:8px;flex:0 0 82px";
+      const info=document.createElement("div");info.style.cssText="min-width:0;flex:1;overflow-wrap:anywhere";
       const title=document.createElement("b");title.textContent=ad.title||"Tangazo";
-      const path=document.createElement("small");path.style.cssText="display:block;color:#718096";path.textContent=ad.image;
-      info.append(title,path);
+      const path=document.createElement("small");path.style.cssText="display:block;color:#718096;overflow-wrap:anywhere";path.textContent=ad.image;
+      info.append(title,path);top.append(img,info);
       const del=document.createElement("button");
-      del.type="button";del.textContent="🗑️ Futa";
-      del.style.cssText="background:#ffe9e9;color:#8a2222;border:0;border-radius:9px;padding:9px 12px;font-weight:800;cursor:pointer;flex-shrink:0";
+      del.type="button";del.textContent="🗑️ FUTA PICHA HII";
+      del.style.cssText="display:block!important;visibility:visible!important;opacity:1!important;width:100%;box-sizing:border-box;margin-top:12px;padding:13px 16px;background:#b42318!important;color:#fff!important;border:0;border-radius:9px;font-size:14px;font-weight:900;cursor:pointer;position:relative;z-index:2";
       del.addEventListener("click",()=>deleteAd(ad));
-      row.append(img,info,del);list.append(row);
+      card.append(top,del);list.append(card);
     });
   }catch(e){$("adList").textContent=e.message;}
 }
@@ -178,7 +181,10 @@ async function deleteAd(ad){
   try{
     showAdStatus("Inafuta picha...",true);
     const current=await readAds(token);
-    const remaining=current.ads.filter(item=>String(item.id)!==String(ad.id));
+    const remaining=current.ads.filter(item=>{
+      if(ad.id!==undefined && ad.id!==null)return String(item.id)!==String(ad.id);
+      return String(item.image)!==String(ad.image);
+    });
     if(remaining.length===current.ads.length)throw new Error("Picha hii haipo tena kwenye orodha. Pakia upya.");
     await saveAds(token,remaining,current.sha);
     if(ad.image && !/^https?:\\/\\//i.test(ad.image)){
