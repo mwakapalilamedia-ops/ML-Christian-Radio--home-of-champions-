@@ -203,44 +203,70 @@ async function deleteAd(ad){
     await loadAds();
   }catch(e){showAdStatus(e.message,false);await loadAds();}
 }
-function fileAsBase64(file){
-  return new Promise((resolve,reject)=>{
-    const reader=new FileReader();
-    reader.onload=()=>resolve(String(reader.result).split(",")[1]);
-    reader.onerror=()=>reject(new Error("Imeshindwa kusoma picha: "+file.name));
-    reader.readAsDataURL(file);
+async function prepareImageForUpload(file){
+  if(file.size>15*1024*1024)throw new Error("Picha "+file.name+" imezidi MB 15. Punguza ukubwa wake kwanza.");
+  const ext=(file.name.split(".").pop()||"").toLowerCase();
+  const allowed=["jpg","jpeg","png","webp"];
+  if(!allowed.includes(ext) && !/^image\/(jpeg|png|webp)$/.test(file.type)){
+    throw new Error("Aina ya picha haitambuliki. Tumia JPG, JPEG, PNG au WEBP. Faili ulilochagua: "+file.name);
+  }
+  let bitmap;
+  try{
+    if("createImageBitmap" in window) bitmap=await createImageBitmap(file);
+    else throw new Error("bitmap-unavailable");
+  }catch(e){
+    const url=URL.createObjectURL(file);
+    try{
+      bitmap=await new Promise((resolve,reject)=>{
+        const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(new Error("Simu/browser haiwezi kusoma picha hii. Tafadhali ihifadhi kama JPG au PNG kisha ujaribu tena."));
+        im.src=url;
+      });
+    }finally{URL.revokeObjectURL(url);}
+  }
+  const max=1800,scale=Math.min(1,max/Math.max(bitmap.width,bitmap.height));
+  const canvas=document.createElement("canvas");
+  canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+  const ctx=canvas.getContext("2d");if(!ctx)throw new Error("Browser imeshindwa kuandaa picha.");
+  ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+  if(bitmap.close)bitmap.close();
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",0.82));
+  if(!blob)throw new Error("Imeshindwa kubadilisha picha. Jaribu JPG au PNG nyingine.");
+  const base64=await new Promise((resolve,reject)=>{
+    const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(",")[1]);reader.onerror=()=>reject(new Error("Imeshindwa kusoma picha iliyotayarishwa."));reader.readAsDataURL(blob);
   });
+  return {base64,filename:(file.name.replace(/\.[^.]+$/,"")||"tangazo")+".jpg",bytes:blob.size};
 }
 $("uploadAds").addEventListener("click",async()=>{
   const token=$("token").value.trim(),files=[...($("adFiles").files||[])],caption=$("adCaption").value.trim();
   if(!token){showAdStatus("Weka GitHub Personal Access Token hapo juu kwanza.",false);return;}
   if(!files.length){showAdStatus("Chagua angalau picha moja kwanza.",false);return;}
-  if(files.some(f=>!/^image\/(jpeg|png|webp)$/.test(f.type))){showAdStatus("Tumia picha za JPG, PNG au WEBP pekee.",false);return;}
-  if(files.some(f=>f.size>10*1024*1024)){showAdStatus("Kila picha iwe chini ya MB 10.",false);return;}
   const button=$("uploadAds");button.disabled=true;
   try{
     let completed=0;
-    for(const file of files){
-      showAdStatus("Inapakia "+file.name+" ("+(completed+1)+"/"+files.length+")...",true);
-      const safeName=file.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]+/g,"-").replace(/^-+|-+$/g,"")||"tangazo";
-      const path="images/ads/"+Date.now()+"-"+safeName;
-      const content=await fileAsBase64(file);
-      const upload=await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${path.split("/").map(encodeURIComponent).join("/")}`,{
+    for(let i=0;i<files.length;i++){
+      const file=files[i];
+      showAdStatus("Inaandaa picha "+file.name+" ("+(i+1)+"/"+files.length+")...",true);
+      const prepared=await prepareImageForUpload(file);
+      const safeName=prepared.filename.normalize("NFKD").replace(/[^a-zA-Z0-9._-]+/g,"-").replace(/^-+|-+$/g,"")||"tangazo.jpg";
+      const path="images/ads/"+Date.now()+"-"+i+"-"+safeName;
+      showAdStatus("Inapakia picha "+file.name+" ("+(i+1)+"/"+files.length+") — "+(prepared.bytes/1024/1024).toFixed(2)+" MB...",true);
+      const upload=await fetch("https://api.github.com/repos/"+owner+"/"+repo+"/contents/"+path.split("/").map(encodeURIComponent).join("/"),{
         method:"PUT",headers:apiHeaders(token),
-        body:JSON.stringify({message:"Upload image advertisement: "+safeName,content,branch})
+        body:JSON.stringify({message:"Upload image advertisement: "+safeName,content:prepared.base64,branch})
       });
-      if(!upload.ok){const e=await upload.json().catch(()=>({}));throw new Error(e.message||"Imeshindwa kupakia "+file.name);}
+      const uploadResult=await upload.json().catch(()=>({}));
+      if(!upload.ok)throw new Error("GitHub imeshindwa kupakia picha ("+upload.status+"): "+(uploadResult.message||"Hakuna maelezo ya ziada."));
       const adsData=await readAds(token);
       const title=caption||(file.name.replace(/\.[^.]+$/,"").replace(/[-_]+/g," "));
-      adsData.ads.unshift({id:Date.now().toString(),image:path,title});
+      adsData.ads.unshift({id:Date.now().toString()+"-"+i,image:path,title});
       await saveAds(token,adsData.ads,adsData.sha);
       completed++;
     }
     $("adFiles").value="";$("adCaption").value="";
-    showAdStatus("✓ Picha "+completed+" zimepakiwa na kuongezwa kwenye matangazo ya website. Subiri kidogo kisha fungua website upya.",true);
+    showAdStatus("✓ Picha "+completed+" zimepakiwa na kuongezwa kwenye matangazo ya website. Subiri deployment ikamilike kisha refresh website.",true);
     await loadAds();
-  }catch(e){showAdStatus(e.message,false);await loadAds();}
-  button.disabled=false;
+  }catch(e){showAdStatus("Kosa la kupakia picha: "+e.message,false);try{await loadAds();}catch(_){}}
+  finally{button.disabled=false;}
 });
 $("token").addEventListener("change",loadAds);
 
