@@ -61,7 +61,7 @@
     <button class="menu" aria-label="Fungua menyu">☰</button>
     <nav>
       <a href="#home">Nyumbani</a><a href="#about">Kuhusu Sisi</a><a href="#programs">Huduma Zetu</a><a href="#news">Taarifa & Matangazo</a><a href="investors.html">Wawekezaji & Wafadhili</a>
-      <a href="#listen">Listen Live</a><a href="advertising.html">Matangazo Audio & Video</a><a href="media.html">Video & Audio</a><a href="#omba-tangazo">Omba Kutangaza</a><a href="#contact">Mawasiliano</a>
+      <a href="#listen">Listen Live</a><a href="#careers">Nafasi za Kazi / Careers</a><a href="advertising.html">Matangazo Audio & Video</a><a href="media.html">Video & Audio</a><a href="#omba-tangazo">Omba Kutangaza</a><a href="#contact">Mawasiliano</a>
       <button class="navJoin" type="button" data-open-membership>Jiunge</button>
     </nav>
   </div>
@@ -231,6 +231,91 @@
 
 
 
+
+
+<section class="section careersSection" id="careers">
+  <div class="wrap">
+    <div class="careersIntro">
+      <label>JOIN OUR TEAM · 2026/2027</label>
+      <h2>Nafasi za Kazi na Kujitolea | Careers & Volunteer Opportunities</h2>
+      <p>Ungependa kushiriki katika kazi ya ML Christian Media? Jitambulishe, eleza uwezo wako na uchague idara unayopendelea. Timu yetu itawasiliana nawe kuhusu hatua zinazofuata.</p>
+    </div>
+    <form id="careerApplicationForm" class="careerForm">
+      <h3>A. Taarifa za Mwombaji | Applicant Information</h3>
+      <div class="formGrid">
+        <div class="field"><label for="careerName">Jina kamili / Full name *</label><input id="careerName" name="name" required autocomplete="name"></div>
+        <div class="field"><label for="careerPhone">Namba ya simu / Phone number *</label><input id="careerPhone" name="phone" type="tel" required autocomplete="tel"></div>
+        <div class="field"><label for="careerEmail">Barua pepe / Email</label><input id="careerEmail" name="email" type="email" autocomplete="email"></div>
+        <div class="field"><label for="careerLocation">Mkoa na Wilaya / Region and District *</label><input id="careerLocation" name="location" required></div>
+        <div class="field"><label for="careerAge">Umri / Age</label><input id="careerAge" name="age" type="number" min="16" max="100"></div>
+        <div class="field"><label for="careerEducation">Elimu / Education level *</label><select id="careerEducation" name="education" required><option value="">Chagua / Select</option><option>Secondary education</option><option>Certificate</option><option>Diploma</option><option>Bachelor's degree</option><option>Postgraduate</option><option>Other / Nyingine</option></select></div>
+      </div>
+      <h3>B. Eneo Unalotaka Kufanyia Kazi | Preferred Department</h3>
+      <p class="careerHint">Weka alama kwenye eneo moja au zaidi unalopendelea / Select one or more areas.</p>
+      <div class="careerDepartments">
+        <label><input type="checkbox" name="departments" value="Mtangazaji wa Radio / Radio Presenter"> Mtangazaji wa Radio / Radio Presenter</label>
+        <label><input type="checkbox" name="departments" value="Mtangazaji wa TV / TV Presenter"> Mtangazaji wa TV / TV Presenter</label>
+        <label><input type="checkbox" name="departments" value="Uandishi wa Habari / Journalism"> Uandishi wa habari / Journalism</label>
+        <label><input type="checkbox" name="departments" value="Upigaji Picha na Video / Photography and Videography"> Upigaji picha na video / Photography & Videography</label>
+        <label><input type="checkbox" name="departments" value="Video Editing"> Video editing</label>
+        <label><input type="checkbox" name="departments" value="Graphic Design"> Graphic design</label>
+        <label><input type="checkbox" name="departments" value="Social Media Management"> Social Media Management</label>
+        <label><input type="checkbox" name="departments" value="Production"> Production</label>
+        <label><input type="checkbox" name="departments" value="Technical/IT"> Technical / IT</label>
+        <label><input type="checkbox" name="departments" value="Marketing and Public Relations"> Marketing and Public Relations</label>
+        <label><input type="checkbox" name="departments" value="Idara ya Maombi na Huduma / Prayer and Ministry"> Idara ya Maombi na Huduma / Prayer & Ministry</label>
+        <label><input type="checkbox" name="departments" value="Nyingine / Other"> Nyingine / Other</label>
+      </div>
+      <div class="field careerOther"><label for="careerOther">Kama umechagua Nyingine, taja eneo / If other, specify</label><input id="careerOther" name="other_department"></div>
+      <h3>C. Uwezo na Uzoefu | Skills & Experience</h3>
+      <div class="formGrid">
+        <div class="field"><label for="careerExperience">Uzoefu wako / Your experience</label><select id="careerExperience" name="experience"><option value="">Chagua / Select</option><option>Sina uzoefu bado / Beginner</option><option>Chini ya mwaka 1 / Under 1 year</option><option>Miaka 1–3 / 1–3 years</option><option>Miaka 4–5 / 4–5 years</option><option>Zaidi ya miaka 5 / Over 5 years</option></select></div>
+        <div class="field"><label for="careerAvailability">Upatikanaji / Availability</label><select id="careerAvailability" name="availability"><option value="">Chagua / Select</option><option>Full-time</option><option>Part-time</option><option>Volunteer / Kujitolea</option><option>Flexible / Kwa makubaliano</option></select></div>
+      </div>
+      <div class="field careerFull"><label for="careerSkills">Ujuzi na programu unazoweza kutumia / Skills and software you can use *</label><textarea id="careerSkills" name="skills" rows="3" required placeholder="Eleza ujuzi wako, vifaa au programu unazoweza kutumia..."></textarea></div>
+      <div class="field careerFull"><label for="careerAbout">Jitambulishe na eleza kwa nini ungependa kufanya kazi ML Christian Media / Tell us about yourself and why you want to join *</label><textarea id="careerAbout" name="about" rows="5" required placeholder="Andika maelezo yako hapa..."></textarea></div>
+      <div class="field careerFull"><label for="careerContribution">Una mchango gani unaoweza kuleta kwenye idara uliyochagua? / What can you contribute?</label><textarea id="careerContribution" name="contribution" rows="3"></textarea></div>
+      <div class="field careerFull"><label for="careerPortfolio">Kiungo cha kazi ulizowahi kufanya (hiari) / Portfolio link (optional)</label><input id="careerPortfolio" name="portfolio" type="url" placeholder="https://"></div>
+      <label class="check careerTerms"><input type="checkbox" id="careerAgree" required><span>Nathibitisha kuwa taarifa nilizotoa ni za kweli. Nimeelewa kuwa kutuma maombi hakumaanishi nimeajiriwa; maombi yatapitiwa na uongozi wa ML Christian Media. / I confirm my information is accurate and understand that submitting this form does not guarantee employment.</span></label>
+      <button class="btn gold careerSubmit" type="submit">Tuma Maombi / Submit Application</button>
+      <p class="careerFoot">Baada ya kubonyeza tuma, WhatsApp itafunguka ikiwa na maelezo yako. Bonyeza SEND ili maombi yafike. Unaweza pia kutuma CV au vielelezo kupitia WhatsApp.</p>
+    </form>
+  </div>
+</section>
+<style>
+.careersSection{background:#f6f2e9}.careersIntro{max-width:850px;margin:0 auto 28px;text-align:center}.careersIntro h2{margin:8px 0 12px}.careerForm{max-width:940px;margin:0 auto;background:#fff;border:1px solid rgba(8,21,37,.12);border-radius:18px;padding:26px;box-shadow:0 12px 32px rgba(8,21,37,.06)}.careerForm h3{margin:22px 0 14px;color:#081525}.careerForm h3:first-child{margin-top:0}.careerHint,.careerFoot{color:#657080;font-size:.92rem;line-height:1.6}.careerDepartments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 18px}.careerDepartments label{display:flex;align-items:flex-start;gap:9px;padding:12px;border:1px solid #e5e7eb;border-radius:10px;line-height:1.4}.careerDepartments input{margin-top:3px;accent-color:#b58a32}.careerOther,.careerFull{margin-top:14px}.careerForm input,.careerForm select,.careerForm textarea{box-sizing:border-box;width:100%}.careerDepartments input{width:auto}.careerTerms{display:flex;align-items:flex-start;gap:10px;margin:20px 0;line-height:1.5}.careerTerms input{width:auto;margin-top:4px}.careerSubmit{width:100%;justify-content:center}.careerFoot{margin:12px 0 0}@media(max-width:650px){.careerForm{padding:18px}.careerDepartments{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+ const form=document.getElementById('careerApplicationForm');if(!form)return;
+ form.addEventListener('submit',function(e){
+  e.preventDefault();if(!form.reportValidity())return;
+  const d=new FormData(form);
+  const departments=[...form.querySelectorAll('input[name="departments"]:checked')].map(x=>x.value);
+  if(!departments.length){alert('Tafadhali chagua angalau eneo moja la kazi. / Please select at least one department.');return;}
+  const lines=[
+   'MAOMBI YA KAZI / WORK APPLICATION - ML CHRISTIAN MEDIA',
+   'Jina / Name: '+(d.get('name')||''),
+   'Simu / Phone: '+(d.get('phone')||''),
+   'Email: '+(d.get('email')||'Haijatolewa'),
+   'Mkoa/Wilaya / Location: '+(d.get('location')||''),
+   'Umri / Age: '+(d.get('age')||'Haijatolewa'),
+   'Elimu / Education: '+(d.get('education')||''),
+   'Idara zilizochaguliwa / Selected departments: '+departments.join(', '),
+   'Idara nyingine / Other department: '+(d.get('other_department')||''),
+   'Uzoefu / Experience: '+(d.get('experience')||''),
+   'Upatikanaji / Availability: '+(d.get('availability')||''),
+   'Ujuzi / Skills: '+(d.get('skills')||''),
+   'Kuhusu mwombaji / About applicant: '+(d.get('about')||''),
+   'Mchango / Contribution: '+(d.get('contribution')||''),
+   'Portfolio: '+(d.get('portfolio')||'Haijatolewa'),
+   'Nimetuma maombi kupitia website ya ML Christian Radio.'
+  ];
+  const url='https://wa.me/255744936258?text='+encodeURIComponent(lines.join('\n'));
+  window.open(url,'_blank','noopener');
+ });
+})();
+</script>
 
 <section class="section" id="about">
   <div class="wrap two">
